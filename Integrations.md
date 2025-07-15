@@ -2,6 +2,9 @@ This section provides guides and best practices for common integration patterns.
 
 ## Better Auth
 
+> [!NOTE]
+> This guide assumes you are familiar with the concepts presented in the [Better Auth installation guide](https://www.better-auth.com/docs/installation).
+
 ### Create the Auth Directory
 In your `routes` folder, create a new directory named `auth`. This directory will contain all of your authentication-related endpoints.
 

@@ -72,3 +72,6 @@ createRouter(app, {
 	trailingSlash: "never",
 });
 ```
+
+## Next Page
+[[Middleware]]

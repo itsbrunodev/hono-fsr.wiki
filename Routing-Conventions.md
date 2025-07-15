@@ -54,3 +54,6 @@ export const GET = createRoute((c) => {
 import { createRoute } from "hono-fsr";
 export const GET = createRoute((c) => c.text(`Doc path: ${c.req.param("wildcard")}`));
 ```
+
+## Next Page
+[[Configuration Options]]

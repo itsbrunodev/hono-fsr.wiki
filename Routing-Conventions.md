@@ -26,6 +26,8 @@ hono-fsr maps your file system structure directly to URL paths. The following co
 
 ## Examples
 
+> When using `export default createRoute((c) => ...)`, hono-fsr automatically resolves this as a GET method.
+
 ### Dynamic Route
 `routes/posts/[slug].ts` → `/posts/:slug`
 ```typescript

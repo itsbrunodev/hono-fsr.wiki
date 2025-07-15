@@ -52,7 +52,7 @@ export const GET = createRoute((c) => {
 `routes/docs/[...path].ts` → `/docs/*`
 ```typescript
 import { createRoute } from "hono-fsr";
-export const GET = createRoute((c) => c.text(`Doc path: ${c.req.param("wildcard")}`));
+export const GET = createRoute((c) => c.text(`Doc path: ${c.req.path.replace(/^\/docs\//, "")}`));
 ```
 
 ## Next Page

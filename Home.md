@@ -9,3 +9,4 @@ Welcome to the wiki for hono-fsr.
 - [[Routing Conventions]]
 - [[Configuration Options]]
 - [[Middleware]]
+- [[Integrations]]

@@ -100,3 +100,5 @@ Add a dev script to your `package.json` and start the server.
 ```bash
 npm run dev
 ```
+
+You can now visit `http://localhost:3000` in your browser and see `"Hello World"`. You've successfully set up your first project!

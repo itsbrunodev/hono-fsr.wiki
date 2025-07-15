@@ -29,14 +29,14 @@ hono-fsr maps your file system structure directly to URL paths. The following co
 > When using `export default createRoute((c) => ...)`, hono-fsr automatically resolves this as a GET method.
 
 ### Dynamic Route
-`routes/posts/[slug].ts` → `/posts/:slug`
+`/routes/posts/[slug].ts` → `/posts/:slug`
 ```typescript
 import { createRoute } from "hono-fsr";
 export const GET = createRoute((c) => c.text(`Post: ${c.req.param("slug")}`));
 ```
 
 ### Optional Route
-`routes/products/[[category]].ts` → `/products/:category?`
+`/routes/products/[[category]].ts` → `/products/:category?`
 ```typescript
 import { createRoute } from "hono-fsr";
 export const GET = createRoute((c) => {
@@ -49,7 +49,7 @@ export const GET = createRoute((c) => {
 ```
 
 ### Catch-all Route
-`routes/docs/[...path].ts` → `/docs/*`
+`/routes/docs/[...path].ts` → `/docs/*`
 ```typescript
 import { createRoute } from "hono-fsr";
 export const GET = createRoute((c) => c.text(`Doc path: ${c.req.path.replace(/^\/docs\//, "")}`));

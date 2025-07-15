@@ -42,3 +42,6 @@ routes/
     └── v1/
         └── users.ts      (route handler runs last)
 ```
+
+## Next Page
+[[Integrations]]

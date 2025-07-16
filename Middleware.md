@@ -28,6 +28,46 @@ export default createMiddleware(async (c, next) => {
 
 This middleware will now protect every route inside the `/routes/protected/` directory.
 
+## Using Context Variables
+
+According to the Hono documentation, you can get and set arbitrary, key-value pairs, with a lifetime of the current request.
+
+### Example Middleware
+
+```typescript
+// /routes/+middleware.ts
+
+import { createMiddleware } from "hono-fsr";
+
+export interface MiddlewareEnv {
+	Variables: {
+		key: string;
+	};
+}
+
+export default createMiddleware<MiddlewareEnv>(async (c, next) => {
+	c.set("key", "value");
+
+	await next();
+});
+```
+
+### Example Route
+
+```typescript
+// /routes/index.ts
+
+import type { Context } from "hono";
+import { createRoute } from "hono-fsr";
+
+import type { MiddlewareEnv } from "./+middleware";
+
+export default createRoute((c: Context<MiddlewareEnv>) => {
+	// This is now fully typed
+	return c.var.key;
+});
+```
+
 ## Execution Order
 
 If you have multiple `+middleware.ts` files in a nested directory structure, they will be executed from the top-level down.

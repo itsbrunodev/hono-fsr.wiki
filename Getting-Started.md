@@ -1,7 +1,7 @@
 This guide will walk you through setting up a new Hono project using hono-fsr from scratch.
 
 ## Prerequisites
-- Node.js (v22 or higher)
+- Node.js (v20 or higher)
 - A package manager like npm, yarn, or pnpm.
 
 ## Project Setup

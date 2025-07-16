@@ -30,7 +30,7 @@ This middleware will now protect every route inside the `/routes/protected/` dir
 
 ## Using Context Variables
 
-According to the Hono documentation, you can get and set arbitrary, key-value pairs, with a lifetime of the current request.
+According to the [Hono documentation](https://hono.dev/docs/api/context#set-get), you can get and set arbitrary, key-value pairs, with a lifetime of the current request.
 
 ### Example Middleware
 

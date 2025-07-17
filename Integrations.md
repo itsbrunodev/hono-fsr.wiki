@@ -107,3 +107,27 @@ export default createRoute(Scalar({ url: "/openapi" }));
 ```
 
 You can now visit `http://localhost:3000/docs` to view a complete, interactive API reference generated automatically from your file-based routes.
+
+## RPC
+
+To enable it, just add `rpc: true` to the `createRouter` options in your server setup.
+
+```typescript
+createRouter(app, {
+  root: "./routes",
+  rpc: true,
+});
+```
+
+When you start your server, hono-fsr will generate an `rpc.d.ts` file inside your routes directory (`./routes/rpc.d.ts` in this case). This file exports an `RpcType` that you can import directly into your client-side code.
+
+```typescript
+import { hc } from "hono/client";
+import type { RpcType } from "./routes/rpc";
+
+const client = hc<RpcType>("http://localhost:3000/");
+
+// ...
+```
+
+Check out the guide by Hono on how to use [RPC](https://hono.dev/docs/guides/rpc).

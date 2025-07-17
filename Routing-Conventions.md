@@ -32,6 +32,7 @@ hono-fsr maps your file system structure directly to URL paths. The following co
 `/routes/posts/[slug].ts` → `/posts/:slug`
 ```typescript
 import { createRoute } from "hono-fsr";
+
 export const GET = createRoute((c) => c.text(`Post: ${c.req.param("slug")}`));
 ```
 
@@ -39,12 +40,15 @@ export const GET = createRoute((c) => c.text(`Post: ${c.req.param("slug")}`));
 `/routes/products/[[category]].ts` → `/products/:category?`
 ```typescript
 import { createRoute } from "hono-fsr";
+
 export const GET = createRoute((c) => {
-    const category = c.req.param("category");
-    if (category) {
-        return c.text(`Viewing category: ${category}`);
-    }
-    return c.text("Viewing all products");
+  const category = c.req.param("category");
+
+  if (category) {
+    return c.text(`Viewing category: ${category}`);
+  }
+
+  return c.text("Viewing all products");
 });
 ```
 
@@ -52,6 +56,7 @@ export const GET = createRoute((c) => {
 `/routes/docs/[...path].ts` → `/docs/*`
 ```typescript
 import { createRoute } from "hono-fsr";
+
 export const GET = createRoute((c) => c.text(`Doc path: ${c.req.path.replace(/^\/docs\//, "")}`));
 ```
 

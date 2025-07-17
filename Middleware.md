@@ -11,18 +11,18 @@ The middleware file should export a default function that follows the [Hono Midd
 import { createMiddleware } from "hono/factory";
 
 export default createMiddleware(async (c, next) => {
-	// runs before the route handler
-	const authHeader = c.req.header("Authorization");
+  // runs before the route handler
+  const authHeader = c.req.header("Authorization");
 
-	if (authHeader !== "Bearer my-secret-token") {
-		return c.text("Unauthorized", 401);
-	}
+  if (authHeader !== "Bearer my-secret-token") {
+    return c.text("Unauthorized", 401);
+  }
 
-	// call next() to proceed to the next middleware or route handler
-	await next();
+  // call next() to proceed to the next middleware or route handler
+  await next();
 
-	// runs after the route handler
-	c.res.headers.set("X-Processed-By", "auth-middleware");
+  // runs after the route handler
+  c.res.headers.set("X-Processed-By", "auth-middleware");
 });
 ```
 
@@ -40,15 +40,15 @@ According to the [Hono documentation](https://hono.dev/docs/api/context#set-get)
 import { createMiddleware } from "hono-fsr";
 
 export interface MiddlewareEnv {
-	Variables: {
-		key: string;
-	};
+  Variables: {
+    key: string;
+  };
 }
 
 export default createMiddleware<MiddlewareEnv>(async (c, next) => {
-	c.set("key", "value");
+  c.set("key", "value");
 
-	await next();
+  await next();
 });
 ```
 
@@ -63,8 +63,8 @@ import { createRoute } from "hono-fsr";
 import type { MiddlewareEnv } from "./+middleware";
 
 export default createRoute((c: Context<MiddlewareEnv>) => {
-	// This is now fully typed
-	return c.var.key;
+  // This is now fully typed
+  return c.var.key;
 });
 ```
 

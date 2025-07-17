@@ -4,7 +4,7 @@ The `createRouter` function accepts a configuration object to customize its beha
 import { createRouter } from "hono-fsr";
 
 await createRouter(app, {
-	// ... your options here
+  // ... your options here
 });
 ```
 
@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 createRouter(app, {
-	root: path.join(__dirname, "routes"),
+  root: path.join(__dirname, "routes"),
 });
 ```
 
@@ -34,8 +34,8 @@ When set to `true`, hono-fsr will print verbose logs to the console detailing th
 
 ```typescript
 createRouter(app, {
-	root: "...",
-	debug: process.env.NODE_ENV !== "production", // example
+  root: "...",
+  debug: process.env.NODE_ENV !== "production", // example
 });
 ```
 
@@ -47,8 +47,8 @@ A path prefix that will be prepended to all discovered routes. This is useful fo
 
 ```typescript
 createRouter(app, {
-	root: "...",
-	basePath: "/api/v1",
+  root: "...",
+  basePath: "/api/v1",
 });
 ```
 
@@ -68,8 +68,8 @@ Controls the handling of trailing slashes on generated URL paths.
 
 ```typescript
 createRouter(app, {
-	root: "...",
-	trailingSlash: "never",
+  root: "...",
+  trailingSlash: "never",
 });
 ```
 

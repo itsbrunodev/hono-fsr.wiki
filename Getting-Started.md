@@ -42,7 +42,7 @@ import { createRoute } from "hono-fsr";
 
 // This will handle GET requests to the root path (/)
 export const GET = createRoute((c) => {
-	return c.text("Hello World");
+  return c.text("Hello World");
 });
 ```
 
@@ -64,22 +64,22 @@ const app = new Hono();
 
 // Initialize the file-system router
 await createRouter(app, {
-	root: path.join(__dirname, "routes"),
-	debug: true, // Enable verbose logs during development
+  root: path.join(__dirname, "routes"),
+  debug: true, // Enable verbose logs during development
 });
 
 // Add a fallback 404 handler
 app.notFound((c) => {
-	return c.text("Not found", 404);
+  return c.text("Not found", 404);
 });
 
 console.log("Server setup complete.");
 
 serve({
-	fetch: app.fetch,
-	port: 3000,
+  fetch: app.fetch,
+  port: 3000,
 }, (info) => {
-	console.log(`Server is running on port ${info.port}. (http://localhost:${info.port})`);
+  console.log(`Server is running on port ${info.port}. (http://localhost:${info.port})`);
 });
 ```
 

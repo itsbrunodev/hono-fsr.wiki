@@ -26,7 +26,7 @@ import { createMiddleware } from "hono-fsr";
 import { auth } from "@/lib/auth";
 
 export default createMiddleware(async (c) => {
-	return auth.handler(c.req.raw);
+  return auth.handler(c.req.raw);
 });
 ```
 
@@ -42,28 +42,28 @@ import { createRoute } from "hono-fsr";
 import { describeRoute } from "hono-openapi";
 
 export default createRoute(
-	describeRoute({
-		summary: "Get a user by ID",
-		description: "Fetches a user's information.",
-		tags: ["Users"],
-		params: {
-			path: {
-				schema: z.object({ id: z.string().regex(/^\d+$/) }),
-			},
-		},
-		responses: {
-			200: {
-				description: "Successful response",
-				content: {
-					"application/json": {
-						schema: z.object({ userId: z.string() }),
-					},
-				},
-			},
-			404: { description: "User not found" },
-		},
-	}),
-	// ...
+  describeRoute({
+    summary: "Get a user by ID",
+    description: "Fetches a user's information.",
+    tags: ["Users"],
+    params: {
+      path: {
+        schema: z.object({ id: z.string().regex(/^\d+$/) }),
+      },
+    },
+    responses: {
+      200: {
+        description: "Successful response",
+        content: {
+          "application/json": {
+            schema: z.object({ userId: z.string() }),
+          },
+        },
+      },
+      404: { description: "User not found" },
+    },
+  }),
+  // ...
 );
 ```
 
@@ -78,17 +78,17 @@ import { openAPISpecs } from "hono-openapi";
 import { app } from "../index"; // Adjust path as needed
 
 export default createRoute(
-	openAPISpecs(app, {
-		documentation: {
-			info: {
-				title: "My API",
-				version: "1.0.0",
-				description: "An API built with hono-fsr.",
-			},
-			// Define the server URL
-			servers: [{ url: "http://localhost:3000", description: "Local Server" }],
-		},
-	}),
+  openAPISpecs(app, {
+    documentation: {
+      info: {
+        title: "My API",
+        version: "1.0.0",
+        description: "An API built with hono-fsr.",
+      },
+      // Define the server URL
+      servers: [{ url: "http://localhost:3000", description: "Local Server" }],
+    },
+  }),
 );
 ```
 

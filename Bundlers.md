@@ -114,7 +114,8 @@ await createRouter(app, {
   manifest,
 });
 
-export default app;```
+export default app;
+```
 
 ### Configure Scripts
 Add the `dev` and `build` scripts to your `package.json`. The `build:routes` script is crucial and runs before Vite.
@@ -126,8 +127,8 @@ Add the `dev` and `build` scripts to your `package.json`. The `build:routes` scr
   "type": "module",
   "scripts": {
     "dev": "npm run build:routes && vite",
-    "build": "npm run build:routes && vite build",
     "start": "node dist/index.js",
+    "build": "npm run build:routes && vite build",
     "build:routes": "hono-fsr --root ./routes --watch"
   }
 }
@@ -155,6 +156,81 @@ npm run dev
 Vite will start the server (usually on `http://localhost:5173`). You can edit your route files and see the changes instantly without a full server restart.
 
 Now, when you add, delete, or rename a route file in the `routes` folder, hono-fsr will automatically update the manifest, and Vite will instantly reload your server with the changes.
+
+## esbuild
+This setup is for users who prefer a minimal build process using `esbuild`. It provides a similar live-reloading dev experience using `tsx`.
+
+### Project Setup
+Follow the same initial setup, but install the `esbuild` and `tsx` dependencies.
+
+```bash
+npm install hono hono-fsr @hono/node-server
+npm install -D esbuild typescript @types/node concurrently tsx
+```
+
+### Configure esbuild
+Create an `esbuild.config.mjs` file in your project root for production builds.
+
+```typescript
+import { build } from "esbuild";
+
+await build({
+  entryPoints: ["./index.ts"],
+  bundle: true,
+  platform: "node",
+  target: "node20",
+  format: "esm",
+  outfile: "dist/index.js",
+  external: ["hono", "@hono/node-server"],
+});
+```
+
+### Create the Server
+The esbuild server entry file needs to explicitly start the server.
+
+```typescript
+import { Hono } from "hono";
+import { createRouter } from "hono-fsr";
+import { serve } from "@hono/node-server";
+import { manifest } from "../.hono-fsr/manifest.ts";
+
+const app = new Hono();
+
+await createRouter(app, {
+  manifest,
+});
+
+serve({
+  fetch: app.fetch,
+  port: 3000,
+}, (info) => {
+  console.log(`Server is running on http://localhost:${info.port}`);
+});
+```
+
+### Configure Scripts
+We will use `tsx --watch` to get live reloading for our server code.
+
+```json
+{
+  "name": "hono-esbuild-app",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm build:routes\" \"tsx --watch ./index.ts\"",
+    "start": "node dist/index.js",
+    "build": "hono-fsr --root ./routes && node esbuild.config.mjs",
+    "build:routes": "hono-fsr --root ./routes --watch"
+  }
+}
+```
+
+### Run the Dev Server
+Start the development environment.
+
+```bash
+npm run dev
+```
 
 ## Next Page
 [[Routing Conventions]]

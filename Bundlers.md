@@ -45,7 +45,7 @@ Install the necessary packages.
 
 ```bash
 npm install hono hono-fsr
-npm install -D vite typescript @types/node @hono/vite-dev-server @hono/vite-build
+npm install -D vite typescript @types/node @hono/vite-dev-server @hono/vite-build concurrently
 ```
 
 ### Create Your Routes
@@ -128,7 +128,7 @@ Add the `dev` and `build` scripts to your `package.json`. The `build:routes` scr
     "dev": "npm run build:routes && vite",
     "build": "npm run build:routes && vite build",
     "start": "node dist/index.js",
-    "build:routes": "hono-fsr --root ./routes"
+    "build:routes": "hono-fsr --root ./routes --watch"
   }
 }
 ```
@@ -153,6 +153,8 @@ npm run dev
 ```
 
 Vite will start the server (usually on `http://localhost:5173`). You can edit your route files and see the changes instantly without a full server restart.
+
+Now, when you add, delete, or rename a route file in the `routes` folder, hono-fsr watcher will automatically update the manifest, and Vite will instantly reload your server with the changes.
 
 ## Next Page
 [[Routing Conventions]]

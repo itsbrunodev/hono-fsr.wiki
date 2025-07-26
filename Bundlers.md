@@ -154,7 +154,7 @@ npm run dev
 
 Vite will start the server (usually on `http://localhost:5173`). You can edit your route files and see the changes instantly without a full server restart.
 
-Now, when you add, delete, or rename a route file in the `routes` folder, hono-fsr watcher will automatically update the manifest, and Vite will instantly reload your server with the changes.
+Now, when you add, delete, or rename a route file in the `routes` folder, hono-fsr will automatically update the manifest, and Vite will instantly reload your server with the changes.
 
 ## Next Page
 [[Routing Conventions]]

@@ -6,6 +6,7 @@ Welcome to the wiki for hono-fsr.
 
 ## Table of Contents
 - [[Getting Started]]
+- [[Bundlers]]
 - [[Routing Conventions]]
 - [[Configuration Options]]
 - [[Middleware]]

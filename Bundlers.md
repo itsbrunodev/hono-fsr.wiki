@@ -154,20 +154,5 @@ npm run dev
 
 Vite will start the server (usually on `http://localhost:5173`). You can edit your route files and see the changes instantly without a full server restart.
 
-## Example 2: esbuild
-
-This setup is for users who prefer a minimal build process using esbuild.
-
-### Project Setup
-Follow the same initial setup steps as the Vite example, but install the esbuild-related dependencies.
-
-```bash
-# Production dependencies
-npm install hono hono-fsr @hono/node-server
-
-# Development dependencies
-npm install -D esbuild typescript @types/node
-```
-
 ## Next Page
 [[Routing Conventions]]

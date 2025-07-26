@@ -1,0 +1,1 @@
+By default, hono-fsr works by scanning your file system at runtime when your server starts. This is simple and requires no setup.

@@ -67,18 +67,18 @@ export default createRoute(
 );
 ```
 
-### Create the OpenAPI Spec Route
+### Create the OpenAPI Spec Endpoint
 
-Now, create a new file at `/routes/openapi.ts`. This route will import your main app instance and use `openAPISpecs` to generate the final JSON output.
+To generate the final OpenAPI specification, you must register it after all your file-based routes have been loaded. This avoids circular dependency issues.
+
+Create a new file. This file will not be a route itself but will contain the logic to generate and register the spec endpoint.
 
 ```typescript
-import { createRoute } from "hono-fsr";
+import type { Hono } from "hono";
 import { openAPISpecs } from "hono-openapi";
 
-import { app } from "../index"; // Adjust path as needed
-
-export default createRoute(
-  openAPISpecs(app, {
+export function setupOpenAPI(app: Hono) {
+  const openApiHandler = openAPISpecs(app, {
     documentation: {
       info: {
         title: "My API",
@@ -88,8 +88,34 @@ export default createRoute(
       // Define the server URL
       servers: [{ url: "http://localhost:3000", description: "Local Server" }],
     },
-  }),
-);
+  });
+
+  // Manually register the endpoint to serve the OpenAPI JSON spec
+  app.get("/openapi.json", openApiHandler);
+}
+```
+
+### Update Your Server Entry Point
+
+Finally, import and call your `setupOpenAPI` function in your main server file (`./index.ts`) **after** `createRouter` has finished.
+
+```typescript
+import { Hono } from "hono";
+import { createRouter } from "hono-fsr";
+import { setupOpenAPI } from "./openapi"; // Import the setup function
+
+const app = new Hono();
+
+// Let hono-fsr register all your file-based routes
+createRouter(app, {
+  root: "./routes",
+  // ...
+});
+
+// Now that the app is populated, generate and register the OpenAPI spec
+setupOpenAPI(app);
+
+export default app;
 ```
 
 Your OpenAPI specification will now be available at `http://localhost:3000/openapi`.

@@ -57,7 +57,8 @@ import { createRoute } from "hono-fsr";
 
 export const GET = createRoute((c) => {
   return c.json({ "message": "Hello Vite" });
-});```
+});
+```
 
 **`./routes/users.ts`**
 ```typescript

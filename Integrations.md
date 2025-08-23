@@ -39,7 +39,7 @@ For [hono-openapi](https://npmjs.com/package/hono-openapi) to generate a useful 
 
 ```typescript
 import { createRoute } from "hono-fsr";
-import { describeRoute } from "hono-openapi";
+import { describeRoute, resolver } from "hono-openapi";
 
 export default createRoute(
   describeRoute({
@@ -48,7 +48,7 @@ export default createRoute(
     tags: ["Users"],
     params: {
       path: {
-        schema: z.object({ id: z.string().regex(/^\d+$/) }),
+        schema: resolver(z.object({ id: z.string().regex(/^\d+$/) })),
       },
     },
     responses: {
@@ -56,7 +56,7 @@ export default createRoute(
         description: "Successful response",
         content: {
           "application/json": {
-            schema: z.object({ userId: z.string() }),
+            schema: resolver(z.object({ userId: z.string() })),
           },
         },
       },
